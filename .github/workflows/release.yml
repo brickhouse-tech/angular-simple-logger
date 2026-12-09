@@ -5,10 +5,18 @@ on:
     paths-ignore:
       - '.devcontainer/**'
     tags-ignore: ['**']
+
+# Merges that land seconds apart queue here instead of racing to push.
+concurrency:
+  group: release-master
+  cancel-in-progress: false
+
 jobs:
   tests:
     uses: brickhouse-tech/.github/.github/workflows/tests.yml@main
   release:
     needs: [tests]
     uses: brickhouse-tech/.github/.github/workflows/release.yml@main
+    with:
+      release-latest: true
     secrets: inherit
