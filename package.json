@@ -77,5 +77,9 @@
   },
   "bugs": {
     "url": "https://github.com/brickhouse-tech/angular-simple-logger/issues"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
   }
 }
